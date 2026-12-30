@@ -4,8 +4,10 @@
 - `storage`: app database, migrations, queries. Separate from the library's session store.
   - `domain` (plain types), `infrastructure` (SQLite), `application` (storage thread and its client).
 - `desktop`: GPUI and GPUI Kit.
-  - `application` (starts storage), `state` (what is loaded and selected), `ui` (views). Dependencies point from `ui` to `state` to `storage`.
-- `core` (from Phase 1): whatsapp-rust, commands and events. No UI imports.
+  - `application` (starts the connection or the fake chats), `state` (what is loaded and selected), `ui` (views). Dependencies point from `ui` to `state` to `storage`.
+- `core` (package `whats-core`, because `core` is Rust's own crate): whatsapp-rust. No UI imports.
+  - `domain` (connection states), `infrastructure` (library events, session file), `application` (runs the connection, carries out commands).
+  - Only a confirmed removal or the user's own logout may delete `session.db`. See `infrastructure/events.rs`.
 
 Add a folder only when it has code. Keep one topic per file.
 
