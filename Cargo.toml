@@ -1,0 +1,34 @@
+[workspace]
+members = ["storage", "desktop"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+publish = false
+
+# Exact versions: upgrades should be a deliberate choice, not a surprise.
+[workspace.dependencies]
+storage = { path = "storage" }
+async-channel = "=2.5.0"
+gpui-kit = "=1.2.0"
+# 0.43 shares its SQLite binding with whatsapp-rust 0.9.0. rusqlite 0.44 does not,
+# and Cargo allows only one per program.
+rusqlite = { version = "=0.43.0", features = ["bundled"] }
+thiserror = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+print_stdout = "warn"
+
+# Debug symbols for hundreds of dependencies take gigabytes, so keep only our own.
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+lto = "thin"
