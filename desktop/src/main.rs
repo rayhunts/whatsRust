@@ -1,6 +1,6 @@
 //! The desktop app: opens the window and hands over to `ui`.
 //!
-//! - `application`: starts the storage thread.
+//! - `application`: starts the WhatsApp connection or the fake chats.
 //! - `state`: what is loaded and selected. Holds no visual code.
 //! - `ui`: draws the state and turns clicks and scrolling into changes to it.
 
@@ -15,6 +15,7 @@ use gpui_kit::{
     WindowOptions, actions, px, size,
 };
 
+use application::startup::Mode;
 use ui::root::Root;
 
 actions!(whats_rust, [Quit]);
@@ -58,7 +59,8 @@ fn open_main_window(cx: &mut App) {
         ..Default::default()
     };
     let opening = gpui_kit::open_window(options, cx, |window, cx| {
-        let root = cx.new(Root::new);
+        let mode = Mode::from_arguments(std::env::args());
+        let root = cx.new(|cx| Root::new(mode, cx));
         #[cfg(feature = "benchmark")]
         if std::env::args().any(|argument| argument == "--benchmark") {
             benchmark::start(root.clone(), window, cx);

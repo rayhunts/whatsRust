@@ -12,11 +12,14 @@ benchmark = ["gpui-kit/profiler", "dep:async-channel"]
 [dependencies]
 async-channel = { workspace = true, optional = true }
 gpui-kit.workspace = true
+qrcode.workspace = true
 storage.workspace = true
+whats-core.workspace = true
 
 [dev-dependencies]
 gpui-kit = { workspace = true, features = ["test-support"] }
 tempfile = "3"
+whats-core = { workspace = true, features = ["test-support"] }
 
 [lints]
 workspace = true
