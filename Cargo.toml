@@ -1,5 +1,5 @@
 [workspace]
-members = ["storage", "desktop"]
+members = ["core", "storage", "desktop"]
 resolver = "3"
 
 [workspace.package]
@@ -11,12 +11,16 @@ publish = false
 # Exact versions: upgrades should be a deliberate choice, not a surprise.
 [workspace.dependencies]
 storage = { path = "storage" }
+whats-core = { path = "core" }
 async-channel = "=2.5.0"
 gpui-kit = "=1.2.0"
+qrcode = { version = "=0.15.0", default-features = false }
 # 0.43 shares its SQLite binding with whatsapp-rust 0.9.0. rusqlite 0.44 does not,
 # and Cargo allows only one per program.
 rusqlite = { version = "=0.43.0", features = ["bundled"] }
 thiserror = "2"
+tokio = { version = "1", default-features = false }
+whatsapp-rust = "=0.9.0"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
