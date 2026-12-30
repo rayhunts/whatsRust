@@ -18,4 +18,4 @@ pub use domain::chat::ChatSummary;
 pub use domain::message::{Message, NewMessage};
 pub use domain::page::{Cursor, Page, PageRequest};
 pub use error::StorageError;
-pub use infrastructure::data_dir::default_data_dir;
+pub use infrastructure::data_dir::{default_data_dir, prepare_private_file};

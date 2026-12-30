@@ -1,0 +1,23 @@
+[package]
+# Not "core": that name belongs to Rust's own built-in crate.
+name = "whats-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# Lets other crates test their screens without a real connection.
+test-support = []
+
+[dependencies]
+storage.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+whatsapp-rust.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
