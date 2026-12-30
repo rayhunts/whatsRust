@@ -25,3 +25,7 @@ Data lives in `~/Library/Application Support/whatsRust`:
 - [docs/PRD.md](docs/PRD.md): goals and performance targets
 - [docs/PHASES.md](docs/PHASES.md): what is built when
 - [docs/PERF.md](docs/PERF.md): measured results
+
+## License
+
+[MIT](LICENSE)
